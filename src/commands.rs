@@ -51,3 +51,20 @@ pub(crate) async fn get_product_status<R: Runtime>(
         .get_product_status(payload.product_id, payload.product_type)
         .await
 }
+
+#[command]
+pub(crate) async fn is_eligible_for_intro_offer<R: Runtime>(
+    app: AppHandle<R>,
+    payload: GetProductStatusRequest,
+) -> Result<IntroOfferEligibility> {
+    app.iap()
+        .is_eligible_for_intro_offer(payload.product_id, payload.product_type)
+        .await
+}
+
+#[command]
+pub(crate) async fn get_app_transaction<R: Runtime>(
+    app: AppHandle<R>,
+) -> Result<AppTransactionInfo> {
+    app.iap().get_app_transaction().await
+}

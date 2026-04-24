@@ -197,6 +197,13 @@ pub struct GetProductStatusRequest {
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct IntroOfferEligibility {
+    pub product_id: String,
+    pub is_eligible: bool,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ProductStatus {
     pub product_id: String,
     pub is_owned: bool,
@@ -212,6 +219,25 @@ pub struct ProductStatus {
     pub is_acknowledged: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub purchase_token: Option<String>,
+}
+
+/// Metadata from the app's signed `AppTransaction` (StoreKit 2, iOS 16+/macOS 13+).
+/// Surfaces the original app purchase, which is otherwise inaccessible via
+/// `Transaction.currentEntitlements` because the original paid app purchase is
+/// not represented as a StoreKit 2 transaction.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AppTransactionInfo {
+    pub bundle_id: String,
+    pub original_app_version: String,
+    /// Unix timestamp (milliseconds) of the user's first purchase / install of the app.
+    pub original_purchase_date: i64,
+    /// Unix timestamp (milliseconds) when Apple signed the AppTransaction.
+    pub signed_date: i64,
+    /// "Production" | "Sandbox" | "Xcode"
+    pub environment: String,
+    /// The currently installed app version.
+    pub app_version: String,
 }
 
 #[cfg(test)]

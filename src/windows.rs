@@ -508,6 +508,18 @@ impl<R: Runtime> Iap<R> {
         Ok(AcknowledgePurchaseResponse { success: true })
     }
 
+    pub async fn get_app_transaction(&self) -> crate::Result<AppTransactionInfo> {
+        Err(crate::Error::PluginInvoke(
+            PluginInvokeError::InvokeRejected(ErrorResponse {
+                code: Some("notSupported".to_string()),
+                message: Some(
+                    "AppTransaction is only available on Apple platforms".to_string(),
+                ),
+                data: (),
+            }),
+        ))
+    }
+
     pub async fn get_product_status(
         &self,
         product_id: String,

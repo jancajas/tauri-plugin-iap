@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-is-eligible-for-intro-offer"
+description = "Enables the is_eligible_for_intro_offer command without any pre-configured scope."
+commands.allow = ["is_eligible_for_intro_offer"]
+
+[[permission]]
+identifier = "deny-is-eligible-for-intro-offer"
+description = "Denies the is_eligible_for_intro_offer command without any pre-configured scope."
+commands.deny = ["is_eligible_for_intro_offer"]

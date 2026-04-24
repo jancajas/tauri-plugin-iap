@@ -98,4 +98,11 @@ impl<R: Runtime> Iap<R> {
             .await
             .map_err(Into::into)
     }
+
+    pub async fn get_app_transaction(&self) -> crate::Result<AppTransactionInfo> {
+        self.0
+            .run_mobile_plugin_async("getAppTransaction", ())
+            .await
+            .map_err(Into::into)
+    }
 }

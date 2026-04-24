@@ -283,6 +283,66 @@ class IapPlugin {
         return try serializeToJSON(statusResult)
     }
 
+    public func isEligibleForIntroOffer(productId: RustString, productType: RustString)
+        async throws(FFIResult) -> String
+    {
+        let id = productId.as_str().toString()
+
+        let products: [Product]
+        do {
+            products = try await Product.products(for: [id])
+        } catch {
+            throw FFIResult.Err(
+                RustString("Failed to fetch product: \(error.localizedDescription)"))
+        }
+
+        guard let product = products.first else {
+            throw FFIResult.Err(RustString("Product not found"))
+        }
+
+        let eligible: Bool
+        if let subscription = product.subscription {
+            eligible = await subscription.isEligibleForIntroOffer
+        } else {
+            eligible = false
+        }
+
+        return try serializeToJSON([
+            "productId": id,
+            "isEligible": eligible,
+        ])
+    }
+
+    public func getAppTransaction() async throws(FFIResult) -> String {
+        guard #available(macOS 13.0, *) else {
+            throw FFIResult.Err(RustString("AppTransaction requires macOS 13+"))
+        }
+
+        let result: VerificationResult<AppTransaction>
+        do {
+            result = try await AppTransaction.shared
+        } catch {
+            throw FFIResult.Err(
+                RustString("Failed to fetch AppTransaction: \(error.localizedDescription)"))
+        }
+
+        switch result {
+        case .verified(let appTx):
+            let info: JsonObject = [
+                "bundleId": appTx.bundleID,
+                "originalAppVersion": appTx.originalAppVersion,
+                "originalPurchaseDate": Int(appTx.originalPurchaseDate.timeIntervalSince1970 * 1000),
+                "signedDate": Int(appTx.signedDate.timeIntervalSince1970 * 1000),
+                "environment": appTx.environment.rawValue,
+                "appVersion": appTx.appVersion,
+            ]
+            return try serializeToJSON(info)
+        case .unverified(_, let error):
+            throw FFIResult.Err(
+                RustString("AppTransaction unverified: \(error.localizedDescription)"))
+        }
+    }
+
     // MARK: - Helper Functions
 
     private func handleTransactionUpdate(_ result: VerificationResult<Transaction>) async {

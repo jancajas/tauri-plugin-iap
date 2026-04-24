@@ -17,3 +17,6 @@ dist-js
 dist
 
 /coverage
+
+# swift-bridge generated FFI
+/macos/Sources/generated

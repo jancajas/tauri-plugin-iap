@@ -11,6 +11,8 @@ const COMMANDS: &[&str] = &[
     "get_purchase_history",
     "acknowledge_purchase",
     "get_product_status",
+    "is_eligible_for_intro_offer",
+    "get_app_transaction",
 ];
 
 fn main() {
@@ -61,6 +63,14 @@ fn compile_swift() {
             .to_str()
             .expect("Bridging header path must be valid UTF-8"),
     ]);
+
+    // Pass the correct --arch flag so cross-compilation works for universal builds
+    let target_arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
+    match target_arch.as_str() {
+        "x86_64" => { cmd.args(["--arch", "x86_64"]); }
+        "aarch64" => { cmd.args(["--arch", "arm64"]); }
+        _ => {}
+    }
 
     if is_release_build() {
         cmd.args(["-c", "release"]);
@@ -118,5 +128,13 @@ fn swift_library_static_lib_dir() -> PathBuf {
         "debug"
     };
 
-    manifest_dir().join(format!("macos/.build/{debug_or_release}"))
+    // When --arch is passed, Swift PM uses .build/{arch}-apple-macosx/{config}/
+    let target_arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
+    let swift_arch = match target_arch.as_str() {
+        "x86_64" => "x86_64",
+        "aarch64" => "arm64",
+        _ => return manifest_dir().join(format!("macos/.build/{debug_or_release}")),
+    };
+
+    manifest_dir().join(format!("macos/.build/{swift_arch}-apple-macosx/{debug_or_release}"))
 }

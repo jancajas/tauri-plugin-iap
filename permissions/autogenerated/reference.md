@@ -13,6 +13,8 @@ Default permissions for the plugin
 - `allow-get-purchase-history`
 - `allow-acknowledge-purchase`
 - `allow-get-product-status`
+- `allow-is-eligible-for-intro-offer`
+- `allow-get-app-transaction`
 
 ## Permission Table
 
@@ -45,6 +47,32 @@ Enables the acknowledge_purchase command without any pre-configured scope.
 <td>
 
 Denies the acknowledge_purchase command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`iap:allow-get-app-transaction`
+
+</td>
+<td>
+
+Enables the get_app_transaction command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`iap:deny-get-app-transaction`
+
+</td>
+<td>
+
+Denies the get_app_transaction command without any pre-configured scope.
 
 </td>
 </tr>
@@ -149,6 +177,32 @@ Enables the initialize command without any pre-configured scope.
 <td>
 
 Denies the initialize command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`iap:allow-is-eligible-for-intro-offer`
+
+</td>
+<td>
+
+Enables the is_eligible_for_intro_offer command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`iap:deny-is-eligible-for-intro-offer`
+
+</td>
+<td>
+
+Denies the is_eligible_for_intro_offer command without any pre-configured scope.
 
 </td>
 </tr>

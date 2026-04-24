@@ -67,6 +67,12 @@ mod ffi {
             productId: String,
             productType: String,
         ) -> Result<String, FFIResult>;
+        async fn isEligibleForIntroOffer(
+            &self,
+            productId: String,
+            productType: String,
+        ) -> Result<String, FFIResult>;
+        async fn getAppTransaction(&self) -> Result<String, FFIResult>;
     }
 }
 
@@ -175,5 +181,24 @@ impl<R: Runtime> Iap<R> {
             .getProductStatus(product_id, product_type)
             .await
             .parse()
+    }
+
+    pub async fn is_eligible_for_intro_offer(
+        &self,
+        product_id: String,
+        product_type: String,
+    ) -> crate::Result<IntroOfferEligibility> {
+        validation::require_bundle()?;
+
+        self.plugin
+            .isEligibleForIntroOffer(product_id, product_type)
+            .await
+            .parse()
+    }
+
+    pub async fn get_app_transaction(&self) -> crate::Result<AppTransactionInfo> {
+        validation::require_bundle()?;
+
+        self.plugin.getAppTransaction().await.parse()
     }
 }

@@ -135,6 +135,14 @@ export enum PurchaseState {
 }
 
 /**
+ * Intro offer eligibility result
+ */
+export interface IntroOfferEligibility {
+  productId: string;
+  isEligible: boolean;
+}
+
+/**
  * Current status of a product for the user
  */
 export interface ProductStatus {
@@ -377,6 +385,28 @@ export async function getProductStatus(
       productType,
     },
   });
+}
+
+/**
+ * Check if the user is eligible for an introductory offer (e.g., free trial).
+ *
+ * @param productId - Product identifier to check
+ * @param productType - Type of product: "subs" or "inapp"
+ * @returns Promise resolving to eligibility status
+ */
+export async function isEligibleForIntroOffer(
+  productId: string,
+  productType: "subs" | "inapp" = "subs",
+): Promise<IntroOfferEligibility> {
+  return await invoke<IntroOfferEligibility>(
+    "plugin:iap|is_eligible_for_intro_offer",
+    {
+      payload: {
+        productId,
+        productType,
+      },
+    },
+  );
 }
 
 /**

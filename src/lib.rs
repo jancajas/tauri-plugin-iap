@@ -52,6 +52,8 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             commands::restore_purchases,
             commands::acknowledge_purchase,
             commands::get_product_status,
+            commands::is_eligible_for_intro_offer,
+            commands::get_app_transaction,
             #[cfg(desktop)]
             listeners::register_listener,
             #[cfg(desktop)]
